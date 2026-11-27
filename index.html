@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  QUETUPÍ ($QUETUPI) — Landing page · Solana / pump.fun
+  Static site: index.html + /assets folder (images and bird call). No build step needed.
+
+  TO GO LIVE, search & replace these exact markers (Ctrl+F / "Replace all"):
+    [INSERT_CA_HERE]            -> official contract address
+    [INSERT_PUMP_FUN_URL_HERE]  -> your pump.fun coin URL
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quetupí ($QUETUPI) — The great kiskadee memecoin on Solana</title>
+<meta name="description" content="Quetupí: the iconic bird of northern Argentina lands on Solana. Community memecoin on pump.fun.">
+<meta name="theme-color" content="#FACC15">
+<meta property="og:title" content="Quetupí ($QUETUPI)">
+<meta property="og:description" content="The iconic bird of the north just landed on Solana.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+<!-- Fonts: Rubik (EN/ES/RU display), Nunito (body), Noto Sans SC (ZH) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind via CDN (brand colors available as bg-yellow-quetupi, text-bark, etc.).
+     The page's critical layout lives in the <style> below, so it never breaks if the CDN is slow or blocked. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = { theme: { extend: { colors: {
+      cream: '#FAF8F2', jungle: '#EEF5EE', warm: '#FFFBEB',
+      'yellow-quetupi': '#FACC15', 'yellow-deep': '#EAB308',
+      bark: '#5C3A21', monte: '#15803D', ink: '#18181B'
+    } } } };
+  }
+</script>
+
+<style>
+/* =============== DESIGN TOKENS =============== */
+:root{
+  --cream:#FAF8F2; --white:#FFFFFF; --jungle:#EEF5EE; --warm:#FFFBEB;
+  --yellow:#FACC15; --yellow-d:#EAB308; --bark:#5C3A21; --green:#15803D; --ink:#18181B;
+  --muted:#5b524a;
+  --radius:20px;
+  --shadow:5px 5px 0 var(--bark);
+  /* >>> OFFICIAL LOGO (embedded). Replace the url(...) to change it everywhere. */
+  --logo:url("assets/img/logo.webp");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:17px;line-height:1.6;overflow-x:clip;
+}
+html[lang="zh"] body{font-family:'Noto Sans SC','Nunito',system-ui,sans-serif}
+h1,h2,h3,.display{font-family:'Rubik','Nunito',system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+html[lang="zh"] h1,html[lang="zh"] h2,html[lang="zh"] h3,html[lang="zh"] .display{font-family:'Noto Sans SC','Rubik',sans-serif;letter-spacing:0}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =============== BUTTONS =============== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:48px;padding:.65rem 1.3rem;border-radius:999px;
+  border:2px solid var(--bark);font:800 1rem/1.1 'Rubik','Nunito',sans-serif;
+  text-decoration:none;cursor:pointer;color:var(--ink);background:var(--white);
+  box-shadow:0 4px 0 var(--bark);transition:transform .12s,box-shadow .12s,background .15s;
+  -webkit-tap-highlight-color:transparent;text-align:center;
+}
+html[lang="zh"] .btn{font-family:'Noto Sans SC',sans-serif}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--bark)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bark)}
+.btn-yellow{background:var(--yellow)}
+.btn-yellow:hover{background:#fde047}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#16a34a}
+.btn-sm{min-height:44px;padding:.5rem 1rem;font-size:.95rem}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* =============== NAVBAR =============== */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--bark)}
+.nav-inner{display:flex;align-items:center;gap:10px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 1.35rem 'Rubik',sans-serif;color:var(--bark);margin-right:auto}
+.brand-logo{width:42px;height:42px;border-radius:50%;background:var(--yellow) var(--logo) center/84% no-repeat;border:2px solid var(--bark);flex:none}
+.nav-links{display:none;gap:4px;align-items:center}
+.nav-links a{padding:.5rem .8rem;border-radius:999px;font-weight:800;text-decoration:none;font-size:.95rem}
+.nav-links a:hover{background:var(--warm);color:var(--bark)}
+.lang{display:flex;border:2px solid var(--bark);border-radius:999px;overflow:hidden;background:var(--white)}
+.lang button{
+  min-width:36px;min-height:36px;padding:0 6px;border:0;background:transparent;cursor:pointer;
+  font:800 .74rem 'Rubik',sans-serif;color:var(--bark);
+}
+.lang button+button{border-left:2px solid var(--bark)}
+.lang button[aria-pressed="true"]{background:var(--yellow)}
+.lang button[data-lang="zh"]{font-family:'Noto Sans SC','Rubik',sans-serif;font-weight:900}
+.nav-buy{display:none}
+.burger{width:44px;height:44px;border-radius:12px;border:2px solid var(--bark);background:var(--white);cursor:pointer;display:grid;place-items:center;padding:0}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2.5px;background:var(--bark);border-radius:2px;position:relative;transition:.2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+.mobile-menu{border-top:2px solid var(--bark);background:var(--cream);padding:10px 16px 18px}
+.mobile-menu a:not(.btn){display:block;padding:.8rem .4rem;font-weight:800;text-decoration:none;border-bottom:1px dashed rgba(92,58,33,.3)}
+.mobile-menu .btn{width:100%;margin-top:14px}
+@media(min-width:960px){
+  .nav-links{display:flex}.nav-buy{display:inline-flex}.burger,.mobile-menu{display:none!important}
+  .lang button{min-width:42px;font-size:.8rem}
+}
+
+/* =============== HERO =============== */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(circle at 85% 10%,rgba(250,204,21,.35),transparent 45%),
+  radial-gradient(circle at 5% 90%,rgba(21,128,61,.12),transparent 40%),var(--cream);
+  padding:34px 0 56px}
+.hero-grid{display:grid;gap:30px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:.35rem .85rem;border-radius:999px;background:var(--white);border:2px solid var(--bark);font-weight:800;font-size:.85rem;color:var(--bark)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(21,128,61,.2);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(21,128,61,0)}}
+.hero h1{font-size:clamp(2.2rem,8.5vw,4.3rem);font-weight:900;color:var(--ink);margin:16px 0 14px}
+.hero h1 em{font-style:normal;color:var(--bark);background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.hero .sub{font-size:1.1rem;color:var(--muted);max-width:560px}
+.ca-box{margin-top:24px;background:var(--white);border:2px solid var(--bark);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;max-width:560px}
+.ca-label{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:8px}
+.ca-row{display:flex;flex-direction:column;gap:10px}
+.ca-text{font:700 .92rem/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--warm);border:2px dashed rgba(92,58,33,.45);border-radius:12px;padding:12px;word-break:break-all;user-select:all}
+.ca-hint{font-size:.8rem;color:var(--muted);margin-top:8px}
+.cta-row{display:flex;flex-direction:column;gap:12px;margin-top:20px;max-width:560px}
+.hero-art{position:relative;display:grid;place-items:center;min-height:300px}
+.sun{position:absolute;width:min(78vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,var(--yellow) 60%,var(--yellow-d));border:3px solid var(--bark);box-shadow:8px 8px 0 var(--bark)}
+.bird{position:relative;width:min(70vw,380px);aspect-ratio:1;background:var(--logo) center/contain no-repeat;border:0;padding:0;cursor:pointer;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 12px 0 rgba(92,58,33,.18))}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
+.bird.singing{animation:sing .35s ease-in-out infinite}
+@keyframes sing{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.05) rotate(-3deg)}}
+.listen{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap}
+.waves{position:absolute;top:18%;left:2%;display:flex;gap:5px;align-items:flex-end;height:46px;opacity:0;transition:opacity .2s;z-index:2}
+.waves.on{opacity:1}
+.waves b{width:7px;border-radius:4px;background:var(--bark);animation:eq .6s ease-in-out infinite}
+.waves b:nth-child(1){height:40%}.waves b:nth-child(2){height:90%;animation-delay:.1s}.waves b:nth-child(3){height:60%;animation-delay:.2s}.waves b:nth-child(4){height:100%;animation-delay:.05s}.waves b:nth-child(5){height:50%;animation-delay:.25s}
+@keyframes eq{50%{transform:scaleY(.35)}}
+.leaf{position:absolute;pointer-events:none;opacity:.9}
+@media(min-width:900px){
+  .hero{padding:64px 0 80px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:40px}
+  .cta-row,.ca-row{flex-direction:row}
+  .cta-row .btn{flex:1}
+  .ca-row .ca-text{flex:1}
+  .hero-art{min-height:480px}
+}
+
+/* =============== MARQUEE =============== */
+.marquee{background:var(--bark);color:var(--yellow);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:2.2rem;padding:.8rem 0;animation:slide 28s linear infinite;font:900 1.1rem 'Rubik',sans-serif;letter-spacing:.06em}
+.marquee-track span::after{content:"✦";margin-left:2.2rem;color:#fff}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* =============== SECTIONS =============== */
+section{padding:64px 0}
+.bg-jungle{background:var(--jungle)}.bg-warm{background:var(--warm)}.bg-white{background:var(--white)}
+.eyebrow{display:inline-block;font:800 .8rem 'Rubik',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+html[lang="zh"] .eyebrow{font-family:'Noto Sans SC',sans-serif}
+.s-title{font-size:clamp(1.8rem,6vw,2.9rem);font-weight:900;color:var(--bark)}
+.s-sub{margin-top:12px;color:var(--muted);max-width:660px}
+.s-head{margin-bottom:32px}
+.card{background:var(--white);border:2px solid var(--bark);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* Identity */
+.id-grid{display:grid;gap:28px}
+.facts{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.fact{padding:16px}
+.fact .ico{font-size:1.7rem;line-height:1}
+.fact h3{font-size:1rem;margin:8px 0 4px;color:var(--bark)}
+.fact p{font-size:.9rem;color:var(--muted);line-height:1.45}
+.id-text p+p{margin-top:12px}
+.sci{display:inline-block;margin-top:16px;padding:.4rem .9rem;border-radius:999px;background:var(--yellow);border:2px solid var(--bark);font:italic 800 .95rem 'Nunito',sans-serif}
+.names{display:grid;gap:14px;grid-template-columns:1fr;margin-top:40px}
+.name{padding:18px;position:relative;overflow:hidden}
+.name h3{font-size:1.35rem;color:var(--bark)}
+.name p{margin-top:6px;font-size:.93rem;color:var(--muted);line-height:1.45}
+.name.hl{background:var(--yellow)}
+.name.hl p{color:#3b2a1a}
+.name .tag{position:absolute;top:12px;right:12px;font-size:.7rem;font-weight:800;background:var(--bark);color:var(--yellow);border-radius:999px;padding:.15rem .6rem}
+@media(min-width:560px){.names{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.id-grid{grid-template-columns:1fr 1fr;align-items:center;gap:48px}.names{grid-template-columns:repeat(4,1fr)}}
+
+/* Gallery */
+.tabs{display:inline-flex;border:2px solid var(--bark);border-radius:999px;background:var(--white);padding:4px;gap:4px;max-width:100%}
+.tab{border:0;background:transparent;border-radius:999px;min-height:44px;padding:.4rem 1.1rem;font:800 .95rem 'Rubik',sans-serif;cursor:pointer;color:var(--bark)}
+html[lang="zh"] .tab{font-family:'Noto Sans SC',sans-serif}
+.tab[aria-selected="true"]{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--bark)}
+.panel{margin-top:28px}
+.photos{display:grid;gap:16px;grid-template-columns:1fr}
+.photo{overflow:hidden;margin:0}
+/* PHOTO SLOT: replace the <svg> inside .frame with <img src="your-photo.jpg" alt="..."> */
+.frame{position:relative;aspect-ratio:4/3;background:#cfe3cf;overflow:hidden}
+.frame svg,.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame img{position:absolute;inset:0}
+.frame.has-photo .ph-badge{display:none}
+.ph-badge{position:absolute;left:10px;top:10px;background:rgba(24,24,27,.78);color:#fff;border-radius:999px;font-size:.72rem;font-weight:800;padding:.25rem .7rem;display:flex;gap:6px;align-items:center}
+.photo figcaption{padding:12px 16px 16px;font-weight:700;font-size:.95rem;color:var(--bark)}
+.photo.ref{border-color:var(--green);box-shadow:5px 5px 0 var(--green)}
+.art{display:grid;gap:26px;padding:20px;align-items:center}
+.art-stage{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,var(--yellow) 62%,var(--yellow-d));border:3px solid var(--bark);box-shadow:8px 8px 0 var(--bark)}
+.art-stage div{position:absolute;inset:6%;background:var(--logo) center/contain no-repeat}
+.art h3{font-size:1.7rem;color:var(--bark);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--warm);border:2px solid var(--bark);border-radius:999px;padding:.2rem .8rem;font-weight:800;font-size:.85rem}
+@media(min-width:640px){.photos{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.photos{grid-template-columns:repeat(4,1fr)}.art{grid-template-columns:.9fr 1.1fr;padding:34px;gap:44px}}
+
+/* Legends */
+.leg{display:grid;gap:18px}
+.leg-list{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.leg-btn{display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;padding:.6rem .8rem;border-radius:16px;border:2px solid var(--bark);background:var(--white);cursor:pointer;font:800 .9rem/1.2 'Rubik','Nunito',sans-serif;color:var(--bark)}
+html[lang="zh"] .leg-btn{font-family:'Noto Sans SC',sans-serif}
+.leg-btn .e{font-size:1.4rem;flex:none}
+.leg-btn[aria-selected="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--bark)}
+.leg-panel{padding:26px;min-height:260px;position:relative;overflow:hidden}
+.leg-panel .big{font-size:3.4rem;line-height:1}
+.leg-panel h3{font-size:1.7rem;color:var(--bark);margin:10px 0 12px}
+.leg-panel p{font-size:1.05rem}
+.folk{display:inline-block;margin-top:18px;font-size:.78rem;font-weight:800;color:var(--green);background:var(--jungle);border-radius:999px;padding:.25rem .8rem;border:1.5px solid var(--green)}
+@media(min-width:860px){.leg{grid-template-columns:320px 1fr}.leg-list{grid-template-columns:1fr}.leg-panel{padding:38px}}
+
+/* NFT */
+.nft-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nft{appearance:none;font:inherit;color:inherit;text-align:left;padding:0;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+.nft:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:8px 10px 0 var(--bark)}
+.nft-img{position:relative;aspect-ratio:409/553;overflow:hidden;background:#222;border-bottom:2px solid var(--bark)}
+.nft-img img{width:100%;height:100%;object-fit:cover}
+/* "COMING SOON" watermark */
+.wm{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(10,10,12,.22),rgba(10,10,12,.34));overflow:hidden;pointer-events:none}
+.wm span{display:block;transform:rotate(-24deg);white-space:nowrap;font:900 clamp(.78rem,3.4vw,1.35rem)/1 'Rubik',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(92,58,33,.82);border-block:2px solid var(--yellow);padding:.55em 0;width:150%;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+html[lang="zh"] .wm span{font-family:'Noto Sans SC',sans-serif;letter-spacing:.2em}
+.lock{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--yellow);border:2px solid var(--bark);display:grid;place-items:center;font-size:.9rem}
+.nft-meta{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px}
+.nft-meta h3{font-size:.98rem;color:var(--bark)}
+.nft-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ed{font:800 .82rem ui-monospace,Menlo,monospace;color:var(--muted)}
+.rar{font-weight:800;font-size:.72rem;border-radius:999px;padding:.15rem .6rem;border:1.5px solid var(--bark);white-space:nowrap}
+.r-common{background:#e7e5e4}.r-rare{background:#bfdbfe}.r-epic{background:#e9d5ff}.r-mythic{background:linear-gradient(90deg,#fde68a,#f9a8d4,#a5f3fc)}
+.trait{font-size:.82rem;color:var(--muted);line-height:1.35}
+.inspect{font-size:.78rem;font-weight:800;color:var(--green)}
+@media(min-width:900px){.nft-grid{grid-template-columns:repeat(4,1fr);gap:22px}.nft-meta h3{font-size:1.1rem}}
+/* unlock roadmap */
+.unlock{margin-top:44px;padding:24px}
+.unlock h3{font-size:1.25rem;color:var(--bark);margin-bottom:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:flex;gap:12px;align-items:center;font-weight:800}
+.steps .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--yellow);border:2px solid var(--bark);display:grid;place-items:center;font:900 1rem 'Rubik',sans-serif}
+.steps li:last-child .n{background:var(--green);color:#fff}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}.steps li{flex-direction:column;text-align:center}}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:14px;background:rgba(24,24,27,.72);backdrop-filter:blur(4px)}
+.modal-box{background:var(--cream);border:3px solid var(--bark);border-radius:24px;max-width:860px;width:100%;max-height:92vh;overflow:auto;display:grid;gap:0;box-shadow:8px 8px 0 var(--ink);position:relative}
+.modal-img{position:relative;background:#111;border-bottom:3px solid var(--bark)}
+.modal-img img{width:100%;max-height:52vh;object-fit:contain;margin:0 auto}
+.modal-body{padding:22px}
+.modal-body h3{font-size:1.7rem;color:var(--bark)}
+.mrow{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0;font-size:.95rem}
+.mrow dt{font-weight:800;color:var(--muted)}.mrow dd{margin:0;font-weight:700}
+.x{position:absolute;right:10px;top:10px;z-index:5;width:44px;height:44px;border-radius:50%;border:2px solid var(--bark);background:var(--yellow);font:900 1.3rem 'Rubik';cursor:pointer;color:var(--bark)}
+@media(min-width:760px){.modal-box{grid-template-columns:.9fr 1.1fr}.modal-img{border-bottom:0;border-right:3px solid var(--bark);display:grid;align-items:center}.modal-img img{max-height:86vh}.modal-body{padding:34px 28px;align-self:center}}
+
+/* How to buy */
+.how{display:grid;gap:16px}
+.how-card{padding:24px;position:relative}
+.how-card .num{position:absolute;top:-16px;left:20px;width:40px;height:40px;border-radius:50%;background:var(--yellow);border:2px solid var(--bark);display:grid;place-items:center;font:900 1.2rem 'Rubik'}
+.how-card h3{font-size:1.25rem;color:var(--bark);margin:10px 0 6px}
+.how-card p{color:var(--muted);font-size:.97rem}
+.verify{margin-top:26px;padding:16px 18px;border-radius:var(--radius);background:var(--warm);border:2px dashed var(--yellow-d);font-weight:700}
+.cta-center{display:flex;flex-direction:column;gap:12px;margin-top:28px;max-width:520px}
+@media(min-width:760px){.how{grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}.cta-center{flex-direction:row}.cta-center .btn{flex:1}}
+@media(max-width:759px){.how{margin-top:24px}}
+
+/* Footer */
+footer{background:var(--bark);color:#f5ecdf;padding:48px 0 36px}
+.f-grid{display:grid;gap:26px}
+.f-brand{display:flex;gap:10px;align-items:center;font:900 1.5rem 'Rubik',sans-serif;color:var(--yellow)}
+.f-brand .brand-logo{width:48px;height:48px}
+.f-links{display:grid;gap:4px}
+.f-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:#fff;text-decoration:none;word-break:break-all}
+.f-links a:hover{color:var(--yellow);text-decoration:underline}
+.disc{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25);font-size:.88rem;color:#e7d8c4}
+.disc strong{color:var(--yellow)}
+@media(min-width:760px){.f-grid{grid-template-columns:1.2fr 1fr}}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:200;background:var(--ink);color:#fff;border:2px solid var(--yellow);padding:.8rem 1.2rem;border-radius:14px;font-weight:800;max-width:92vw;text-align:center;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+
+<body>
+
+<!-- Reusable SVG scenes for the photo placeholders (naturalistic, easy to replace with <img>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="scene-dawn" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd9a8"/><stop offset=".55" stop-color="#fde8c4"/><stop offset="1" stop-color="#bcd9b0"/></linearGradient></defs>
+      <rect width="400" height="300" fill="url(#gd)"/>
+      <circle cx="300" cy="120" r="46" fill="#fff4cf" opacity=".9"/>
+      <path d="M0 220 Q90 150 190 205 T400 190 V300 H0Z" fill="#7cae6c"/>
+      <path d="M0 250 Q120 200 250 250 T400 235 V300 H0Z" fill="#4f8a4a"/>
+      <path d="M-10 118 Q140 100 270 146" stroke="#5C3A21" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g fill="#2f7a3a"><ellipse cx="60" cy="112" rx="22" ry="9" transform="rotate(-25 60 112)"/><ellipse cx="205" cy="124" rx="24" ry="9" transform="rotate(20 205 124)"/><ellipse cx="250" cy="140" rx="20" ry="8" transform="rotate(-15 250 140)"/></g>
+      <g transform="translate(150 70)"><ellipse cx="34" cy="48" rx="30" ry="26" fill="#FACC15"/><circle cx="26" cy="22" r="19" fill="#27272a"/><path d="M12 15 Q27 7 42 15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M7 25 L-6 29 L8 31Z" fill="#27272a"/><circle cx="24" cy="23" r="2.5" fill="#fff"/><ellipse cx="50" cy="46" rx="14" ry="19" fill="#7a4a2a" transform="rotate(-18 50 46)"/><path d="M55 66 l16 12" stroke="#5C3A21" stroke-width="6" stroke-linecap="round"/></g>
+    </symbol>
+    <symbol id="scene-monte" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset=".5" stop-color="#f4845f"/><stop offset="1" stop-color="#7a4a3a"/></linearGradient></defs>
+      <rect width="400" height="300" fill="url(#gm)"/>
+      <circle cx="90" cy="150" r="60" fill="#ffe08a" opacity=".92"/>
+      <path d="M0 210 L70 150 L130 200 L210 130 L300 205 L400 160 V300 H0Z" fill="#8c4a3a" opacity=".85"/>
+      <path d="M0 250 Q100 215 200 245 T400 235 V300 H0Z" fill="#3e5a2e"/>
+      <g stroke="#2f4a22" stroke-width="7" stroke-linecap="round"><path d="M330 250 V160"/><path d="M330 195 H310 V170"/><path d="M330 180 H352 V158"/></g>
+      <path d="M-10 190 Q120 165 250 195" stroke="#4a2e1a" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g transform="translate(95 125) scale(.95)"><ellipse cx="34" cy="48" rx="30" ry="26" fill="#FACC15"/><circle cx="26" cy="22" r="19" fill="#27272a"/><path d="M12 15 Q27 7 42 15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M7 25 L-6 29 L8 31Z" fill="#27272a"/><circle cx="24" cy="23" r="2.5" fill="#fff"/><ellipse cx="50" cy="46" rx="14" ry="19" fill="#7a4a2a" transform="rotate(-18 50 46)"/></g>
+    </symbol>
+    <symbol id="scene-stream" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="300" fill="#bfe3d0"/>
+      <rect y="170" width="400" height="130" fill="#6fb6c8"/>
+      <path d="M0 190 Q60 180 120 190 T240 190 T400 188" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+      <path d="M0 220 Q70 210 140 220 T280 220 T400 218" stroke="#fff" stroke-width="3" fill="none" opacity=".4"/>
+      <g fill="#2f7a3a"><path d="M0 170 Q40 60 90 170Z"/><path d="M40 170 Q100 30 150 170Z" fill="#3f9a4a"/><path d="M320 170 Q370 70 400 170Z"/></g>
+      <path d="M170 140 H360" stroke="#5C3A21" stroke-width="10" stroke-linecap="round"/>
+      <g transform="translate(250 82) scale(.9)"><ellipse cx="34" cy="48" rx="30" ry="26" fill="#FACC15"/><circle cx="26" cy="22" r="19" fill="#27272a"/><path d="M12 15 Q27 7 42 15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M7 25 L-6 29 L8 31Z" fill="#27272a"/><circle cx="24" cy="23" r="2.5" fill="#fff"/><ellipse cx="50" cy="46" rx="14" ry="19" fill="#7a4a2a" transform="rotate(-18 50 46)"/></g>
+    </symbol>
+    <symbol id="scene-leaf" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <defs><radialGradient id="gl" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#d9f2c4"/><stop offset="1" stop-color="#3f9a4a"/></radialGradient></defs>
+      <rect width="400" height="300" fill="url(#gl)"/>
+      <g fill="#2f7a3a" opacity=".55"><ellipse cx="60" cy="60" rx="70" ry="28" transform="rotate(30 60 60)"/><ellipse cx="350" cy="230" rx="80" ry="30" transform="rotate(30 350 230)"/><ellipse cx="340" cy="40" rx="60" ry="22" transform="rotate(-30 340 40)"/></g>
+      <path d="M40 230 Q200 150 380 210 Q200 280 40 230Z" fill="#2f7a3a"/><path d="M40 230 Q200 215 380 210" stroke="#a7e08a" stroke-width="3" fill="none"/>
+      <g transform="translate(150 105) scale(1.1)"><ellipse cx="34" cy="48" rx="30" ry="26" fill="#FACC15"/><circle cx="26" cy="22" r="19" fill="#27272a"/><path d="M12 15 Q27 7 42 15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M7 25 L-6 29 L8 31Z" fill="#27272a"/><circle cx="24" cy="23" r="2.5" fill="#fff"/><ellipse cx="50" cy="46" rx="14" ry="19" fill="#7a4a2a" transform="rotate(-18 50 46)"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- =============== NAVBAR =============== -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="Quetupí">
+      <span class="brand-logo" role="img" aria-label="Quetupí logo"></span>
+      <span>Quetupí</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      <a href="#bird" data-i18n="nav_bird">The Bird</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#legends" data-i18n="nav_legends">Legends</a>
+      <a href="#nft" data-i18n="nav_nft">NFTs</a>
+      <a href="#join" data-i18n="nav_join">How to buy</a>
+    </nav>
+
+    <!-- Language selector: EN | ES | RU | ZH -->
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" title="English">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false" title="Español">ES</button>
+      <button type="button" data-lang="ru" aria-pressed="false" title="Русский" lang="ru">РУ</button>
+      <button type="button" data-lang="zh" aria-pressed="false" title="中文" lang="zh">中文</button>
+    </div>
+
+    <a class="btn btn-yellow btn-sm nav-buy" href="[INSERT_PUMP_FUN_URL_HERE]" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy">Buy Quetupí</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Menu" data-i18n-aria="menu"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mmenu" hidden>
+    <a href="#bird" data-i18n="nav_bird">The Bird</a>
+    <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+    <a href="#legends" data-i18n="nav_legends">Legends</a>
+    <a href="#nft" data-i18n="nav_nft">NFTs</a>
+    <a href="#join" data-i18n="nav_join">How to buy</a>
+    <a class="btn btn-yellow" href="[INSERT_PUMP_FUN_URL_HERE]" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy">Buy Quetupí</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- =============== HERO =============== -->
+<div class="hero">
+  <!-- decorative leaves -->
+  <svg class="leaf" style="left:-30px;top:60px;width:130px" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 95 C5 40 40 8 95 5 C92 60 60 95 5 95Z" fill="#15803D" opacity=".18"/><path d="M5 95 L70 30" stroke="#15803D" stroke-width="2" opacity=".3"/></svg>
+  <svg class="leaf" style="right:-20px;bottom:30px;width:150px;transform:rotate(180deg)" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 95 C5 40 40 8 95 5 C92 60 60 95 5 95Z" fill="#15803D" opacity=".16"/></svg>
+
+  <div class="container hero-grid">
+    <div>
+      <span class="pill"><i></i><span data-i18n="hero_badge">Solana · pump.fun · Community memecoin</span></span>
+      <h1 data-i18n-html="hero_title">The iconic bird of the north <em>just landed</em> on Solana</h1>
+      <p class="sub" data-i18n="hero_sub">That unmistakable call. That free spirit. Quetupí is the community memecoin that sings loud — join the flock on Telegram.</p>
+
+      <!-- CONTRACT ADDRESS -->
+      <div class="ca-box">
+        <div class="ca-label"><span data-i18n="ca_label">Contract address (CA)</span><span>$QUETUPI</span></div>
+        <div class="ca-row">
+          <code class="ca-text" id="ca-text">[INSERT_CA_HERE]</code>
+          <button class="btn btn-yellow btn-sm" id="ca-copy" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span id="ca-copy-label" data-i18n="ca_copy">Copy CA</span>
+          </button>
+        </div>
+        <p class="ca-hint" data-i18n="ca_hint">Always verify the CA here and on our Telegram before buying.</p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-green" href="[INSERT_PUMP_FUN_URL_HERE]" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy_pump">Buy on pump.fun</a>
+        <a class="btn btn-yellow" href="https://t.me/Quetupi_Coin" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.6 13.3 1.9 11.8c-1-.3-1-1 .2-1.5L20.4 3.3c.9-.3 1.6.2 1.5 1Z"/></svg>
+          <span data-i18n="btn_tg">Join Telegram</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="waves" id="waves" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+      <button class="bird" id="bird-btn" type="button" aria-label="Play the Quetupí call" data-i18n-aria="listen"></button>
+      <button class="btn btn-sm listen" id="listen" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+        <span id="listen-label" data-i18n="listen">Hear the call</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Real bird call: assets/audio/benteveo.mp3. Plays only when the visitor presses the button. -->
+<audio id="song" preload="auto" playsinline><source src="assets/audio/benteveo.mp3" type="audio/mpeg"></audio>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>QUE-TU-PÍ</span><span>BEN-TE-VE-O</span><span>PI-TO-GÜÉ</span><span>$QUETUPI</span><span>CRIS-TO-FUÉ</span><span>BI-CHO-FEO</span>
+    <span>QUE-TU-PÍ</span><span>BEN-TE-VE-O</span><span>PI-TO-GÜÉ</span><span>$QUETUPI</span><span>CRIS-TO-FUÉ</span><span>BI-CHO-FEO</span>
+  </div>
+</div>
+
+<!-- =============== THE BIRD: IDENTITY, ORIGIN, NAMES =============== -->
+<section id="bird" class="bg-white">
+  <div class="container">
+    <div class="id-grid">
+      <div class="id-text">
+        <span class="eyebrow" data-i18n="id_eyebrow">Meet the bird</span>
+        <h2 class="s-title" data-i18n="id_title">Who is the Quetupí?</h2>
+        <p class="s-sub" style="max-width:none" data-i18n="id_p1">The Quetupí — better known as the Benteveo — is a passerine bird and a true emblem of northern Argentina and much of the Americas. Agile, bold and fiercely territorial, it flashes a bright yellow chest, a dark mask with a sharp white brow, and a hidden yellow crest.</p>
+        <p class="s-sub" style="max-width:none" data-i18n="id_p2">You hear it before you see it: a rhythmic, unmistakable call that echoes across the monte, the yungas and the town plaza alike. It is that spirit — loud, loyal and free — that we bring to Solana.</p>
+        <span class="sci">Pitangus sulphuratus</span>
+      </div>
+      <div class="facts">
+        <div class="card fact"><div class="ico">🌿</div><h3 data-i18n="f1_t">Habitat</h3><p data-i18n="f1_d">Monte, riverbanks, orchards and city trees — it adapts everywhere.</p></div>
+        <div class="card fact"><div class="ico">🎶</div><h3 data-i18n="f2_t">Voice</h3><p data-i18n="f2_d">A loud, rhythmic call that says its own name.</p></div>
+        <div class="card fact"><div class="ico">🛡️</div><h3 data-i18n="f3_t">Attitude</h3><p data-i18n="f3_d">Territorial and brave: it faces birds far bigger than itself.</p></div>
+        <div class="card fact"><div class="ico">💛</div><h3 data-i18n="f4_t">Look</h3><p data-i18n="f4_d">Yellow chest, brown back, dark mask, white brow, hidden crest.</p></div>
+      </div>
+    </div>
+
+    <!-- Popular and regional names -->
+    <div style="margin-top:56px">
+      <span class="eyebrow" data-i18n="names_eyebrow">One bird, many names</span>
+      <h2 class="s-title" data-i18n="names_title">Popular & regional names</h2>
+      <p class="s-sub" data-i18n="names_sub">Every region heard something different in its song — and gave it a name.</p>
+    </div>
+    <div class="names">
+      <article class="card name hl"><span class="tag">$QUETUPI</span><h3>Quetupí</h3><p data-i18n="nn1">Northern name that imitates its "ke-tu-pí" cry. The one that gave our coin its name.</p></article>
+      <article class="card name"><h3>Benteveo / Venteveo</h3><p data-i18n="nn2">From "bien te veo" ("I see you well"): the classic name across Argentina.</p></article>
+      <article class="card name"><h3>Pitogüé</h3><p data-i18n="nn3">Onomatopoeia of its call, heard in the north and the Chaco region.</p></article>
+      <article class="card name"><h3>Bichofeo</h3><p data-i18n="nn4">A playful folk name that plays with the sounds of its call.</p></article>
+      <article class="card name"><h3>Cristofué</h3><p data-i18n="nn5">"Christ was": from a folk tale that hears those very words in its song.</p></article>
+      <article class="card name"><h3>Pecharillo</h3><p data-i18n="nn6">Nickname inspired by its bright yellow chest (pecho amarillo).</p></article>
+      <article class="card name"><h3>Bem-te-vi</h3><p data-i18n="nn7">The Brazilian Portuguese name: same "I see you well" idea.</p></article>
+      <article class="card name"><h3>Great Kiskadee</h3><p data-i18n="nn8">English name, also taken from its "kis-ka-dee" cry.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- =============== GALLERY: REAL PHOTO vs TOKEN DRAWING =============== -->
+<section id="gallery" class="bg-jungle">
+  <div class="container">
+    <div class="s-head">
+      <span class="eyebrow" data-i18n="gal_eyebrow">Gallery</span>
+      <h2 class="s-title" data-i18n="gal_title">Real bird vs. token mascot</h2>
+      <p class="s-sub" data-i18n="gal_sub">From the wild monte to the blockchain: see the real Quetupí and our official drawing.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Gallery">
+      <button class="tab" role="tab" id="tab-photo" aria-controls="panel-photo" aria-selected="true" data-i18n="tab_photo">Real photos</button>
+      <button class="tab" role="tab" id="tab-art" aria-controls="panel-art" aria-selected="false" data-i18n="tab_art">Official drawing</button>
+    </div>
+
+    <!-- REAL PHOTOS -->
+    <div class="panel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
+      <!--
+        HOW TO ADD YOUR REAL PHOTOS (no code needed):
+        save them as assets/img/photos/photo-1.jpg ... photo-4.jpg (png/webp/jpeg also work).
+        They automatically replace the illustrated placeholders below.
+      -->
+      <div class="photos">
+        <figure class="card photo ref">
+          <div class="frame"><svg role="img" aria-label="placeholder"><use href="#scene-leaf"/></svg>
+            <img data-photo="photo-1" alt="Quetupí perched on a leaf" loading="lazy" hidden>
+            <span class="ph-badge">📷 <span data-i18n="ph_ref_badge">Reference photo</span></span></div>
+          <figcaption data-i18n="ph_ref">Reference photo: the Quetupí perched on a leaf / branch.</figcaption>
+        </figure>
+        <figure class="card photo">
+          <div class="frame"><svg role="img" aria-label="placeholder"><use href="#scene-dawn"/></svg>
+            <img data-photo="photo-2" alt="Quetupí on a branch at dawn" loading="lazy" hidden>
+            <span class="ph-badge">📷 <span data-i18n="ph_badge">Photo placeholder</span></span></div>
+          <figcaption data-i18n="ph1">Perched on a branch at dawn</figcaption>
+        </figure>
+        <figure class="card photo">
+          <div class="frame"><svg role="img" aria-label="placeholder"><use href="#scene-monte"/></svg>
+            <img data-photo="photo-3" alt="Quetupí in the northern monte" loading="lazy" hidden>
+            <span class="ph-badge">📷 <span data-i18n="ph_badge">Photo placeholder</span></span></div>
+          <figcaption data-i18n="ph2">Northern monte, golden hour</figcaption>
+        </figure>
+        <figure class="card photo">
+          <div class="frame"><svg role="img" aria-label="placeholder"><use href="#scene-stream"/></svg>
+            <img data-photo="photo-4" alt="Quetupí by the stream" loading="lazy" hidden>
+            <span class="ph-badge">📷 <span data-i18n="ph_badge">Photo placeholder</span></span></div>
+          <figcaption data-i18n="ph3">Fishing spot by the stream</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- OFFICIAL TOKEN DRAWING -->
+    <div class="panel" id="panel-art" role="tabpanel" aria-labelledby="tab-art" hidden>
+      <div class="card art">
+        <div class="art-stage"><div role="img" aria-label="Quetupí official mascot drawing"></div></div>
+        <div>
+          <span class="eyebrow" data-i18n="art_eyebrow">Official mascot</span>
+          <h3 data-i18n="art_title">The official Quetupí drawing</h3>
+          <p data-i18n="art_desc">Our chibi Quetupí keeps every signature trait of the real bird: the white brow, the dark mask, the golden crest, the bright yellow chest and the warm brown wings. Small, round and ready to sing.</p>
+          <div class="chips">
+            <span class="chip" data-i18n="chip1">White brow</span>
+            <span class="chip" data-i18n="chip2">Golden crest</span>
+            <span class="chip" data-i18n="chip3">Yellow chest</span>
+            <span class="chip" data-i18n="chip4">Brown wings</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== LEGENDS & FOLKLORE =============== -->
+<section id="legends" class="bg-warm">
+  <div class="container">
+    <div class="s-head">
+      <span class="eyebrow" data-i18n="leg_eyebrow">Folklore</span>
+      <h2 class="s-title" data-i18n="leg_title">Urban legends of the Quetupí</h2>
+      <p class="s-sub" data-i18n="leg_sub">Beliefs and stories passed down from porch to porch. Tap a legend to read it.</p>
+    </div>
+    <div class="leg">
+      <div class="leg-list" role="tablist" aria-label="Legends" id="leg-list"></div>
+      <article class="card leg-panel" id="leg-panel" role="tabpanel" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<!-- =============== NFT COLLECTION =============== -->
+<section id="nft" class="bg-white">
+  <div class="container">
+    <div class="s-head">
+      <span class="eyebrow" data-i18n="nft_eyebrow">Collectible cards</span>
+      <h2 class="s-title" data-i18n="nft_title">Quetupí NFT Collection</h2>
+      <p class="s-sub" data-i18n="nft_sub">Four collectible cards are on their way. They unlock after the pump.fun graduation and once a community market-cap milestone is reached. Tap a card to inspect it.</p>
+    </div>
+
+    <div class="nft-grid">
+      <!-- Each card: data-n = number used for i18n keys (nftN_name / nftN_trait). -->
+      <button class="card nft" type="button" data-n="1" data-ed="#001" data-rar="common">
+        <div class="nft-img"><img src="assets/img/nft/nft-1-genesis.jpg" alt="Genesis Quetupí card"><div class="wm"><span class="wm-t">Coming soon</span></div><div class="lock" aria-hidden="true">🔒</div></div>
+        <div class="nft-meta"><h3 data-i18n="nft1_name">Genesis Quetupí</h3>
+          <div class="nft-row"><span class="ed">#001</span><span class="rar r-common" data-i18n="r_common">Common</span></div>
+          <p class="trait" data-i18n="nft1_trait">Trait: Original chibi, pink sunrise</p><span class="inspect" data-i18n="inspect">Inspect →</span></div>
+      </button>
+      <button class="card nft" type="button" data-n="2" data-ed="#014" data-rar="rare">
+        <div class="nft-img"><img src="assets/img/nft/nft-2-argento.jpg" alt="Quetupí Argento card"><div class="wm"><span class="wm-t">Coming soon</span></div><div class="lock" aria-hidden="true">🔒</div></div>
+        <div class="nft-meta"><h3 data-i18n="nft2_name">Quetupí Argento</h3>
+          <div class="nft-row"><span class="ed">#014</span><span class="rar r-rare" data-i18n="r_rare">Rare</span></div>
+          <p class="trait" data-i18n="nft2_trait">Trait: Mate, scarf & northern sunset</p><span class="inspect" data-i18n="inspect">Inspect →</span></div>
+      </button>
+      <button class="card nft" type="button" data-n="3" data-ed="#???" data-rar="epic">
+        <div class="nft-img"><img src="assets/img/nft/nft-3-northar.jpg" alt="Quetupí Northar neon card"><div class="wm"><span class="wm-t">Coming soon</span></div><div class="lock" aria-hidden="true">🔒</div></div>
+        <div class="nft-meta"><h3 data-i18n="nft3_name">Northar Neon</h3>
+          <div class="nft-row"><span class="ed">#???</span><span class="rar r-epic" data-i18n="r_epic">Epic</span></div>
+          <p class="trait" data-i18n="nft3_trait">Trait: Neon-blue night frame</p><span class="inspect" data-i18n="inspect">Inspect →</span></div>
+      </button>
+      <button class="card nft" type="button" data-n="4" data-ed="#000" data-rar="mythic">
+        <div class="nft-img"><img src="assets/img/nft/nft-4-holographic.jpg" alt="Quetupí Holographic card"><div class="wm"><span class="wm-t">Coming soon</span></div><div class="lock" aria-hidden="true">🔒</div></div>
+        <div class="nft-meta"><h3 data-i18n="nft4_name">Quetupí Holographic</h3>
+          <div class="nft-row"><span class="ed">#000</span><span class="rar r-mythic" data-i18n="r_mythic">Mythic</span></div>
+          <p class="trait" data-i18n="nft4_trait">Trait: Diamond rarity, holo shine</p><span class="inspect" data-i18n="inspect">Inspect →</span></div>
+      </button>
+    </div>
+
+    <div class="card unlock">
+      <h3 data-i18n="unlock_title">How the cards unlock</h3>
+      <ol class="steps">
+        <li><span class="n">1</span><span data-i18n="u1">Launch on pump.fun</span></li>
+        <li><span class="n">2</span><span data-i18n="u2">Graduation</span></li>
+        <li><span class="n">3</span><span data-i18n="u3">Market-cap milestone</span></li>
+        <li><span class="n">4</span><span data-i18n="u4">NFT drop 🎉</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- =============== HOW TO JOIN / BUY =============== -->
+<section id="join" class="bg-jungle">
+  <div class="container">
+    <div class="s-head">
+      <span class="eyebrow" data-i18n="join_eyebrow">Join the flock</span>
+      <h2 class="s-title" data-i18n="join_title">How to buy Quetupí</h2>
+      <p class="s-sub" data-i18n="join_sub">Three simple steps. No rush, no pressure.</p>
+    </div>
+    <div class="how">
+      <article class="card how-card"><span class="num">1</span><h3 data-i18n="s1_t">Get a Solana wallet</h3><p data-i18n="s1_d">Install Phantom, Solflare or Backpack and store your seed phrase offline. Never share it with anyone.</p></article>
+      <article class="card how-card"><span class="num">2</span><h3 data-i18n="s2_t">Add some SOL</h3><p data-i18n="s2_d">Buy SOL on an exchange and send it to your wallet address.</p></article>
+      <article class="card how-card"><span class="num">3</span><h3 data-i18n="s3_t">Buy on pump.fun</h3><p data-i18n="s3_d">Open pump.fun with the button below, check that the contract matches the official CA, and swap SOL for $QUETUPI.</p></article>
+    </div>
+    <p class="verify">✅ <span data-i18n="verify">Official CA:</span> <code style="word-break:break-all">[INSERT_CA_HERE]</code></p>
+    <div class="cta-center">
+      <a class="btn btn-green" href="[INSERT_PUMP_FUN_URL_HERE]" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy_pump">Buy on pump.fun</a>
+      <a class="btn btn-yellow" href="https://t.me/Quetupi_Coin" target="_blank" rel="noopener noreferrer" data-i18n="btn_tg">Join Telegram</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =============== FOOTER =============== -->
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand"><span class="brand-logo" role="img" aria-label="Quetupí logo"></span>Quetupí</div>
+        <p style="margin-top:12px;max-width:380px" data-i18n="f_tag">The iconic bird of the north, now singing on Solana.</p>
+      </div>
+      <nav class="f-links" aria-label="Official links">
+        <a href="https://t.me/Quetupi_Coin" target="_blank" rel="noopener noreferrer">Telegram · t.me/Quetupi_Coin</a>
+        <a href="[INSERT_PUMP_FUN_URL_HERE]" target="_blank" rel="noopener noreferrer">pump.fun · [INSERT_PUMP_FUN_URL_HERE]</a>
+        <a href="https://solscan.io/token/[INSERT_CA_HERE]" target="_blank" rel="noopener noreferrer">CA · [INSERT_CA_HERE]</a>
+      </nav>
+    </div>
+    <p class="disc"><strong data-i18n="f_disc_t">Disclaimer.</strong> <span data-i18n="f_disc">Quetupí is a community memecoin created for fun and culture. It has no intrinsic value, promises no financial returns and is not financial advice. Only spend what you can afford to lose. NFT cards are previews and may change before release.</span></p>
+    <p class="disc" style="margin-top:14px;padding-top:0;border:0">© 2026 Quetupí · <span data-i18n="f_rights">Made by the community, for the community.</span></p>
+  </div>
+</footer>
+
+<!-- NFT inspection modal -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-name">
+  <div class="modal-box">
+    <button class="x" id="m-close" type="button" aria-label="Close">✕</button>
+    <div class="modal-img"><img id="m-img" alt=""><div class="wm"><span class="wm-t">Coming soon</span></div></div>
+    <div class="modal-body">
+      <span class="rar" id="m-rar"></span>
+      <h3 id="m-name" style="margin-top:10px"></h3>
+      <dl class="mrow">
+        <dt data-i18n="m_edition">Edition</dt><dd id="m-ed"></dd>
+        <dt data-i18n="m_rarity">Rarity</dt><dd id="m-rarity"></dd>
+        <dt data-i18n="m_trait">Standout trait</dt><dd id="m-trait"></dd>
+        <dt data-i18n="m_status">Status</dt><dd data-i18n="m_soon">🔒 Coming soon</dd>
+      </dl>
+      <p style="color:var(--muted);font-size:.93rem" data-i18n="m_note">Unlocks after the pump.fun graduation and a community market-cap milestone.</p>
+      <a class="btn btn-yellow" style="margin-top:18px;width:100%" href="https://t.me/Quetupi_Coin" target="_blank" rel="noopener noreferrer" data-i18n="btn_tg">Join Telegram</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!--
+  PLACEHOLDERS TO REPLACE BEFORE LAUNCH (search for them):
+    [INSERT_CA_HERE]
+    [INSERT_PUMP_FUN_URL_HERE]
+  Until replaced, buy buttons show a friendly "coming soon" message instead of opening a broken page,
+  and "Copy CA" still works (it copies whatever text is in the CA box).
+-->
+<script>
+(function () {
+  'use strict';
+
+  /* ================= TRANSLATIONS (EN default · ES · RU · ZH) ================= */
+  var I18N = {
+    en: {
+      toast_audio_fail:'Could not play the sound — check your volume or try again.',
+      menu:'Menu', listen:'Hear the call', listen_stop:'Stop', listen_aria:'Play the Quetupí call',
+      nav_bird:'The Bird', nav_gallery:'Gallery', nav_legends:'Legends', nav_nft:'NFTs', nav_join:'How to buy',
+      btn_buy:'Buy Quetupí', btn_buy_pump:'Buy on pump.fun', btn_tg:'Join Telegram',
+      hero_badge:'Solana · pump.fun · Community memecoin',
+      hero_title:'The iconic bird of the north <em>just landed</em> on Solana',
+      hero_sub:'That unmistakable call. That free spirit. Quetupí is the community memecoin that sings loud — join the flock on Telegram.',
+      ca_label:'Contract address (CA)', ca_copy:'Copy CA', ca_copied:'Copied ✓', ca_hint:'Always verify the CA here and on our Telegram before buying.',
+      toast_soon:'Link coming at launch — join Telegram to be first to know!', toast_copied:'Contract address copied!', toast_copy_fail:'Could not copy — select the text and copy it manually.',
+      id_eyebrow:'Meet the bird', id_title:'Who is the Quetupí?',
+      id_p1:'The Quetupí — better known as the Benteveo — is a passerine bird and a true emblem of northern Argentina and much of the Americas. Agile, bold and fiercely territorial, it flashes a bright yellow chest, a dark mask with a sharp white brow, and a hidden yellow crest.',
+      id_p2:'You hear it before you see it: a rhythmic, unmistakable call that echoes across the monte, the yungas and the town plaza alike. It is that spirit — loud, loyal and free — that we bring to Solana.',
+      f1_t:'Habitat', f1_d:'Monte, riverbanks, orchards and city trees — it adapts everywhere.',
+      f2_t:'Voice', f2_d:'A loud, rhythmic call that says its own name.',
+      f3_t:'Attitude', f3_d:'Territorial and brave: it faces birds far bigger than itself.',
+      f4_t:'Look', f4_d:'Yellow chest, brown back, dark mask, white brow, hidden crest.',
+      names_eyebrow:'One bird, many names', names_title:'Popular & regional names', names_sub:'Every region heard something different in its song — and gave it a name.',
+      nn1:'Northern name that imitates its "ke-tu-pí" cry. The one that gave our coin its name.',
+      nn2:'From "bien te veo" ("I see you well"): the classic name across Argentina.',
+      nn3:'Onomatopoeia of its call, heard in the north and the Chaco region.',
+      nn4:'A playful folk name that plays with the sounds of its call.',
+      nn5:'"Christ was": from a folk tale that hears those very words in its song.',
+      nn6:'Nickname inspired by its bright yellow chest (pecho amarillo).',
+      nn7:'The Brazilian Portuguese name: same "I see you well" idea.',
+      nn8:'English name, also taken from its "kis-ka-dee" cry.',
+      gal_eyebrow:'Gallery', gal_title:'Real bird vs. token mascot', gal_sub:'From the wild monte to the blockchain: see the real Quetupí and our official drawing.',
+      tab_photo:'Real photos', tab_art:'Official drawing',
+      ph_badge:'Photo placeholder', ph_ref_badge:'Reference photo',
+      ph_ref:'Reference photo: the Quetupí perched on a leaf / branch.',
+      ph1:'Perched on a branch at dawn', ph2:'Northern monte, golden hour', ph3:'Fishing spot by the stream',
+      art_eyebrow:'Official mascot', art_title:'The official Quetupí drawing',
+      art_desc:'Our chibi Quetupí keeps every signature trait of the real bird: the white brow, the dark mask, the golden crest, the bright yellow chest and the warm brown wings. Small, round and ready to sing.',
+      chip1:'White brow', chip2:'Golden crest', chip3:'Yellow chest', chip4:'Brown wings',
+      leg_eyebrow:'Folklore', leg_title:'Urban legends of the Quetupí', leg_sub:'Beliefs and stories passed down from porch to porch. Tap a legend to read it.',
+      folk:'Folk belief — tradition, not science',
+      l1_t:'The Messenger at the Window', l1_s:'Folk wisdom says that when a Quetupí sings right beside the house, visitors or news are on their way. Northern families still say: "Put the mate on — somebody is coming."',
+      l2_t:'The Rain Reader', l2_s:'Old farmers swear the Quetupí grows louder and more restless before the weather turns. Its cry at dusk is taken as a sign that rain — or at least a change of wind — is near.',
+      l3_t:'Small Bird, Giant Heart', l3_s:'It chases hawks, caracaras and birds many times its size away from its nest, without a trace of fear. In the countryside it is the symbol of the little one who never backs down.',
+      l4_t:'The Bird That Says Its Own Name', l4_s:'Its rhythmic cry sounds like "bien-te-veo" ("I see you well") or "ke-tu-pí". One tale even claims it cried "Cristo fue" — "Christ was" — hence the name Cristofué. Everyone hears something different, and every region gave it a name.',
+      nft_eyebrow:'Collectible cards', nft_title:'Quetupí NFT Collection',
+      nft_sub:'Four collectible cards are on their way. They unlock after the pump.fun graduation and once a community market-cap milestone is reached. Tap a card to inspect it.',
+      coming_soon:'Coming soon', inspect:'Inspect →',
+      r_common:'Common', r_rare:'Rare', r_epic:'Epic', r_mythic:'Mythic',
+      nft1_name:'Genesis Quetupí', nft1_trait:'Trait: Original chibi, pink sunrise',
+      nft2_name:'Quetupí Argento', nft2_trait:'Trait: Mate, scarf & northern sunset',
+      nft3_name:'Northar Neon', nft3_trait:'Trait: Neon-blue night frame',
+      nft4_name:'Quetupí Holographic', nft4_trait:'Trait: Diamond rarity, holo shine',
+      unlock_title:'How the cards unlock', u1:'Launch on pump.fun', u2:'Graduation', u3:'Market-cap milestone', u4:'NFT drop 🎉',
+      m_edition:'Edition', m_rarity:'Rarity', m_trait:'Standout trait', m_status:'Status', m_soon:'🔒 Coming soon',
+      m_note:'Unlocks after the pump.fun graduation and a community market-cap milestone.',
+      join_eyebrow:'Join the flock', join_title:'How to buy Quetupí', join_sub:'Three simple steps. No rush, no pressure.',
+      s1_t:'Get a Solana wallet', s1_d:'Install Phantom, Solflare or Backpack and store your seed phrase offline. Never share it with anyone.',
+      s2_t:'Add some SOL', s2_d:'Buy SOL on an exchange and send it to your wallet address.',
+      s3_t:'Buy on pump.fun', s3_d:'Open pump.fun with the button below, check that the contract matches the official CA, and swap SOL for $QUETUPI.',
+      verify:'Official CA:',
+      f_tag:'The iconic bird of the north, now singing on Solana.',
+      f_disc_t:'Disclaimer.', f_disc:'Quetupí is a community memecoin created for fun and culture. It has no intrinsic value, promises no financial returns and is not financial advice. Only spend what you can afford to lose. NFT cards are previews and may change before release.',
+      f_rights:'Made by the community, for the community.'
+    },
+    es: {
+      toast_audio_fail:'No se pudo reproducir el sonido: revisá el volumen o probá de nuevo.',
+      menu:'Menú', listen:'Escuchá el canto', listen_stop:'Detener', listen_aria:'Reproducir el canto del Quetupí',
+      nav_bird:'El ave', nav_gallery:'Galería', nav_legends:'Leyendas', nav_nft:'NFTs', nav_join:'Cómo comprar',
+      btn_buy:'Comprar Quetupí', btn_buy_pump:'Comprar en pump.fun', btn_tg:'Unirse a Telegram',
+      hero_badge:'Solana · pump.fun · Memecoin comunitaria',
+      hero_title:'El ave icónica del norte <em>aterrizó</em> en Solana',
+      hero_sub:'Ese canto inconfundible. Ese espíritu libre. Quetupí es la memecoin comunitaria que canta fuerte: sumate a la bandada en Telegram.',
+      ca_label:'Contrato (CA)', ca_copy:'Copiar CA', ca_copied:'¡Copiado! ✓', ca_hint:'Verificá siempre el CA acá y en nuestro Telegram antes de comprar.',
+      toast_soon:'El enlace llega con el lanzamiento: ¡unite a Telegram para enterarte primero!', toast_copied:'¡Contrato copiado!', toast_copy_fail:'No se pudo copiar: seleccioná el texto y copialo a mano.',
+      id_eyebrow:'Conocé al ave', id_title:'¿Quién es el Quetupí?',
+      id_p1:'El Quetupí —más conocido como Benteveo— es un ave paseriforme y un verdadero emblema del norte argentino y de gran parte de América. Ágil, atrevido y muy territorial, luce un pecho amarillo vibrante, una máscara oscura con una ceja blanca marcada y un copete amarillo escondido.',
+      id_p2:'Se lo escucha antes de verlo: un canto rítmico e inconfundible que resuena en el monte, en las yungas y en la plaza del pueblo. Ese espíritu —ruidoso, leal y libre— es el que traemos a Solana.',
+      f1_t:'Hábitat', f1_d:'Monte, orillas de ríos, quintas y árboles de la ciudad: se adapta a todo.',
+      f2_t:'Voz', f2_d:'Un canto fuerte y rítmico que dice su propio nombre.',
+      f3_t:'Carácter', f3_d:'Territorial y valiente: enfrenta aves mucho más grandes que él.',
+      f4_t:'Aspecto', f4_d:'Pecho amarillo, dorso marrón, máscara oscura, ceja blanca y copete oculto.',
+      names_eyebrow:'Un ave, muchos nombres', names_title:'Nombres populares y regionales', names_sub:'Cada región escuchó algo distinto en su canto y le puso un nombre.',
+      nn1:'Nombre norteño que imita su grito "ke-tu-pí". El que le dio nombre a nuestra moneda.',
+      nn2:'De "bien te veo": el nombre clásico en toda la Argentina.',
+      nn3:'Onomatopeya de su canto, muy usada en el norte y la región chaqueña.',
+      nn4:'Un nombre popular juguetón que se divierte con los sonidos de su canto.',
+      nn5:'"Cristo fue": viene de un relato popular que escucha esas palabras en su canto.',
+      nn6:'Apodo inspirado en su pecho amarillo brillante.',
+      nn7:'El nombre en portugués de Brasil: la misma idea de "bien te veo".',
+      nn8:'Nombre en inglés, también tomado de su grito "kis-ka-dee".',
+      gal_eyebrow:'Galería', gal_title:'Ave real vs. mascota del token', gal_sub:'Del monte salvaje a la blockchain: mirá al Quetupí real y a nuestro dibujo oficial.',
+      tab_photo:'Fotos reales', tab_art:'Dibujo oficial',
+      ph_badge:'Espacio para foto', ph_ref_badge:'Foto de referencia',
+      ph_ref:'Foto de referencia: el Quetupí posado en una hoja / rama.',
+      ph1:'Posado en una rama al amanecer', ph2:'Monte norteño, hora dorada', ph3:'Pesquero junto al arroyo',
+      art_eyebrow:'Mascota oficial', art_title:'El dibujo oficial del Quetupí',
+      art_desc:'Nuestro Quetupí chibi conserva todos los rasgos del ave real: la ceja blanca, la máscara oscura, el copete dorado, el pecho amarillo intenso y las alas marrones. Pequeño, redondito y listo para cantar.',
+      chip1:'Ceja blanca', chip2:'Copete dorado', chip3:'Pecho amarillo', chip4:'Alas marrones',
+      leg_eyebrow:'Folclore', leg_title:'Leyendas urbanas del Quetupí', leg_sub:'Creencias e historias que pasan de vereda en vereda. Tocá una leyenda para leerla.',
+      folk:'Creencia popular: tradición, no ciencia',
+      l1_t:'El mensajero de la ventana', l1_s:'Dice la sabiduría popular que cuando un Quetupí canta junto a la casa, vienen visitas o noticias. En el norte todavía se dice: "Poné el mate, que viene alguien".',
+      l2_t:'El que lee la lluvia', l2_s:'Los viejos paisanos juran que el Quetupí canta más fuerte e inquieto antes de que cambie el tiempo. Su grito al atardecer se toma como señal de que se viene la lluvia, o al menos un cambio de viento.',
+      l3_t:'Pájaro chico, corazón gigante', l3_s:'Echa de su nido a gavilanes, chimangos y aves mucho más grandes que él, sin una pizca de miedo. En el campo es el símbolo del chiquito que nunca se achica.',
+      l4_t:'El ave que dice su propio nombre', l4_s:'Su grito rítmico suena a "bien-te-veo" o a "ke-tu-pí". Un relato hasta cuenta que gritaba "Cristo fue", de ahí el nombre Cristofué. Cada uno escucha algo distinto, y cada región le puso un nombre.',
+      nft_eyebrow:'Cartas coleccionables', nft_title:'Colección NFT Quetupí',
+      nft_sub:'Cuatro cartas coleccionables están en camino. Se desbloquean después de la graduación en pump.fun y al alcanzar una capitalización objetivo de la comunidad. Tocá una carta para inspeccionarla.',
+      coming_soon:'Próximamente', inspect:'Inspeccionar →',
+      r_common:'Común', r_rare:'Rara', r_epic:'Épica', r_mythic:'Mítica',
+      nft1_name:'Génesis Quetupí', nft1_trait:'Rasgo: chibi original, amanecer rosa',
+      nft2_name:'Quetupí Argento', nft2_trait:'Rasgo: mate, pañuelo y atardecer norteño',
+      nft3_name:'Northar Neón', nft3_trait:'Rasgo: marco azul neón nocturno',
+      nft4_name:'Quetupí Holográfico', nft4_trait:'Rasgo: rareza diamante, brillo holo',
+      unlock_title:'Cómo se desbloquean las cartas', u1:'Lanzamiento en pump.fun', u2:'Graduación', u3:'Meta de capitalización', u4:'Lanzamiento NFT 🎉',
+      m_edition:'Edición', m_rarity:'Rareza', m_trait:'Rasgo destacado', m_status:'Estado', m_soon:'🔒 Próximamente',
+      m_note:'Se desbloquea tras la graduación en pump.fun y una meta de capitalización de la comunidad.',
+      join_eyebrow:'Sumate a la bandada', join_title:'Cómo comprar Quetupí', join_sub:'Tres pasos simples. Sin apuro, sin presión.',
+      s1_t:'Conseguí una wallet de Solana', s1_d:'Instalá Phantom, Solflare o Backpack y guardá tu frase semilla sin conexión. No la compartas jamás.',
+      s2_t:'Cargá algo de SOL', s2_d:'Comprá SOL en un exchange y envialo a la dirección de tu wallet.',
+      s3_t:'Comprá en pump.fun', s3_d:'Abrí pump.fun con el botón de abajo, verificá que el contrato coincida con el CA oficial y cambiá SOL por $QUETUPI.',
+      verify:'CA oficial:',
+      f_tag:'El ave icónica del norte, ahora cantando en Solana.',
+      f_disc_t:'Aviso.', f_disc:'Quetupí es una memecoin comunitaria creada por diversión y cultura. No tiene valor intrínseco, no promete rendimientos financieros y no es asesoramiento financiero. Invertí solo lo que puedas perder. Las cartas NFT son adelantos y pueden cambiar antes del lanzamiento.',
+      f_rights:'Hecho por la comunidad, para la comunidad.'
+    },
+    ru: {
+      toast_audio_fail:'Не удалось воспроизвести звук — проверьте громкость или повторите.',
+      menu:'Меню', listen:'Послушать пение', listen_stop:'Стоп', listen_aria:'Воспроизвести голос Кетупи',
+      nav_bird:'Птица', nav_gallery:'Галерея', nav_legends:'Легенды', nav_nft:'NFT', nav_join:'Как купить',
+      btn_buy:'Купить Quetupí', btn_buy_pump:'Купить на pump.fun', btn_tg:'Вступить в Telegram',
+      hero_badge:'Solana · pump.fun · Мемкоин сообщества',
+      hero_title:'Знаковая птица севера <em>приземлилась</em> на Solana',
+      hero_sub:'Этот неповторимый голос. Этот свободный дух. Quetupí — мемкоин сообщества, который поёт громко. Присоединяйся к стае в Telegram.',
+      ca_label:'Адрес контракта (CA)', ca_copy:'Копировать CA', ca_copied:'Скопировано ✓', ca_hint:'Всегда сверяйте CA здесь и в нашем Telegram перед покупкой.',
+      toast_soon:'Ссылка появится на запуске — вступай в Telegram, чтобы узнать первым!', toast_copied:'Адрес контракта скопирован!', toast_copy_fail:'Не удалось скопировать — выделите текст и скопируйте вручную.',
+      id_eyebrow:'Знакомьтесь с птицей', id_title:'Кто такой Кетупи?',
+      id_p1:'Кетупи, более известный как бентевео, — воробьинообразная птица и настоящий символ севера Аргентины и значительной части Америки. Ловкий, смелый и очень территориальный, он щеголяет ярко-жёлтой грудкой, тёмной маской с резкой белой бровью и скрытым жёлтым хохолком.',
+      id_p2:'Его слышно раньше, чем видно: ритмичный неповторимый крик разносится по зарослям, юнгам и городским площадям. Именно этот дух — громкий, верный и свободный — мы приносим в Solana.',
+      f1_t:'Среда обитания', f1_d:'Заросли, берега рек, сады и городские деревья — приспосабливается везде.',
+      f2_t:'Голос', f2_d:'Громкий ритмичный крик, который произносит его собственное имя.',
+      f3_t:'Характер', f3_d:'Территориальный и смелый: не боится птиц гораздо крупнее себя.',
+      f4_t:'Облик', f4_d:'Жёлтая грудка, коричневая спинка, тёмная маска, белая бровь, скрытый хохолок.',
+      names_eyebrow:'Одна птица — много имён', names_title:'Народные и региональные названия', names_sub:'В каждом регионе в её песне услышали что-то своё — и дали ей имя.',
+      nn1:'Северное название, подражающее крику «ке-ту-пи». Именно оно дало имя нашей монете.',
+      nn2:'От «bien te veo» («я тебя хорошо вижу»): классическое название по всей Аргентине.',
+      nn3:'Звукоподражание её крику, распространено на севере и в регионе Чако.',
+      nn4:'Шутливое народное название, играющее со звуками её крика.',
+      nn5:'«Христос был»: из народного рассказа, где в её песне слышат именно эти слова.',
+      nn6:'Прозвище из-за яркой жёлтой грудки (pecho amarillo).',
+      nn7:'Название на бразильском португальском: та же идея «я тебя хорошо вижу».',
+      nn8:'Английское название, тоже от её крика «кис-ка-ди».',
+      gal_eyebrow:'Галерея', gal_title:'Настоящая птица и маскот токена', gal_sub:'От дикой сельвы до блокчейна: настоящий Кетупи и наш официальный рисунок.',
+      tab_photo:'Настоящие фото', tab_art:'Официальный рисунок',
+      ph_badge:'Место для фото', ph_ref_badge:'Эталонное фото',
+      ph_ref:'Эталонное фото: Кетупи на листе / ветке.',
+      ph1:'На ветке на рассвете', ph2:'Северные заросли, золотой час', ph3:'Рыбачит у ручья',
+      art_eyebrow:'Официальный маскот', art_title:'Официальный рисунок Кетупи',
+      art_desc:'Наш чиби-Кетупи сохранил все фирменные черты настоящей птицы: белую бровь, тёмную маску, золотистый хохолок, ярко-жёлтую грудку и тёплые коричневые крылья. Маленький, круглый и готовый петь.',
+      chip1:'Белая бровь', chip2:'Золотой хохолок', chip3:'Жёлтая грудка', chip4:'Коричневые крылья',
+      leg_eyebrow:'Фольклор', leg_title:'Городские легенды о Кетупи', leg_sub:'Поверья и истории, которые передаются из уст в уста. Нажмите на легенду, чтобы прочитать.',
+      folk:'Народное поверье — традиция, а не наука',
+      l1_t:'Вестник у окна', l1_s:'Народная мудрость гласит: если Кетупи поёт у самого дома, скоро придут гости или новости. На севере до сих пор говорят: «Ставь мате — кто-то идёт».',
+      l2_t:'Предсказатель дождя', l2_s:'Старые крестьяне клянутся, что перед сменой погоды Кетупи кричит громче и беспокойнее. Его вечерний крик считают знаком, что скоро дождь или хотя бы перемена ветра.',
+      l3_t:'Маленькая птица, огромное сердце', l3_s:'Он без капли страха прогоняет от гнезда ястребов, каракар и птиц в разы крупнее себя. В деревне это символ малыша, который никогда не отступает.',
+      l4_t:'Птица, которая зовёт себя по имени', l4_s:'Его ритмичный крик звучит как «bien-te-veo» («я тебя хорошо вижу») или «ке-ту-пи». Одна легенда даже утверждает, что он кричал «Cristo fue» — «Христос был», отсюда имя Cristofué. Каждый слышит своё, и в каждом регионе у птицы своё имя.',
+      nft_eyebrow:'Коллекционные карты', nft_title:'NFT-коллекция Quetupí',
+      nft_sub:'Четыре коллекционные карты уже на подходе. Они откроются после graduation на pump.fun и при достижении целевой капитализации сообщества. Нажмите на карту, чтобы рассмотреть её.',
+      coming_soon:'Скоро', inspect:'Рассмотреть →',
+      r_common:'Обычная', r_rare:'Редкая', r_epic:'Эпическая', r_mythic:'Мифическая',
+      nft1_name:'Genesis Quetupí', nft1_trait:'Особенность: оригинальный чиби, розовый рассвет',
+      nft2_name:'Quetupí Argento', nft2_trait:'Особенность: мате, платок и северный закат',
+      nft3_name:'Northar Neon', nft3_trait:'Особенность: неоново-синяя ночная рамка',
+      nft4_name:'Quetupí Holographic', nft4_trait:'Особенность: алмазная редкость, голо-блеск',
+      unlock_title:'Как открываются карты', u1:'Запуск на pump.fun', u2:'Graduation', u3:'Цель по капитализации', u4:'Дроп NFT 🎉',
+      m_edition:'Выпуск', m_rarity:'Редкость', m_trait:'Особенность', m_status:'Статус', m_soon:'🔒 Скоро',
+      m_note:'Откроется после graduation на pump.fun и достижения цели по капитализации сообщества.',
+      join_eyebrow:'Присоединяйся к стае', join_title:'Как купить Quetupí', join_sub:'Три простых шага. Без спешки и давления.',
+      s1_t:'Заведите кошелёк Solana', s1_d:'Установите Phantom, Solflare или Backpack и храните seed-фразу офлайн. Никому её не показывайте.',
+      s2_t:'Пополните SOL', s2_d:'Купите SOL на бирже и отправьте на адрес своего кошелька.',
+      s3_t:'Купите на pump.fun', s3_d:'Откройте pump.fun кнопкой ниже, убедитесь, что контракт совпадает с официальным CA, и обменяйте SOL на $QUETUPI.',
+      verify:'Официальный CA:',
+      f_tag:'Знаковая птица севера, теперь поёт на Solana.',
+      f_disc_t:'Отказ от ответственности.', f_disc:'Quetupí — мемкоин сообщества, созданный ради удовольствия и культуры. У него нет внутренней ценности, он не обещает доходности и не является финансовым советом. Рискуйте только тем, что готовы потерять. NFT-карты — предварительные версии и могут измениться до релиза.',
+      f_rights:'Сделано сообществом для сообщества.'
+    },
+    zh: {
+      toast_audio_fail:'无法播放声音——请检查音量或重试。',
+      menu:'菜单', listen:'听听鸟鸣', listen_stop:'停止', listen_aria:'播放 Quetupí 的叫声',
+      nav_bird:'关于小鸟', nav_gallery:'图库', nav_legends:'传说', nav_nft:'NFT', nav_join:'如何购买',
+      btn_buy:'购买 Quetupí', btn_buy_pump:'在 pump.fun 购买', btn_tg:'加入 Telegram',
+      hero_badge:'Solana · pump.fun · 社区 Meme 币',
+      hero_title:'北方的标志性鸟儿，<em>降落</em>在 Solana',
+      hero_sub:'那独一无二的叫声，那自由的灵魂。Quetupí 是一枚高声歌唱的社区 Meme 币——来 Telegram 加入鸟群吧。',
+      ca_label:'合约地址 (CA)', ca_copy:'复制 CA', ca_copied:'已复制 ✓', ca_hint:'购买前，请务必在此处和我们的 Telegram 核对 CA。',
+      toast_soon:'链接将在发布时开放——加入 Telegram 第一时间获知！', toast_copied:'合约地址已复制！', toast_copy_fail:'复制失败——请手动选中文字复制。',
+      id_eyebrow:'认识这只鸟', id_title:'谁是 Quetupí？',
+      id_p1:'Quetupí（更常被称为大食蝇霸鹟，Benteveo）是一种雀形目鸟类，是阿根廷北部乃至美洲大部分地区的标志。它敏捷、大胆、领地意识极强，拥有鲜黄的胸部、带着醒目白色眉纹的深色面罩，以及隐藏的黄色冠羽。',
+      id_p2:'你往往先闻其声、后见其影：富有节奏、独一无二的叫声回荡在灌木林、云雾林和小镇广场。这种响亮、忠诚而自由的精神，正是我们带到 Solana 的东西。',
+      f1_t:'栖息地', f1_d:'灌木林、河岸、果园和城市树木——到处都能适应。',
+      f2_t:'叫声', f2_d:'响亮而有节奏，仿佛在喊自己的名字。',
+      f3_t:'性格', f3_d:'领地意识强又勇敢，敢于对抗比自己大得多的鸟。',
+      f4_t:'外貌', f4_d:'黄色胸部、褐色背部、深色面罩、白色眉纹、隐藏的冠羽。',
+      names_eyebrow:'一只鸟，许多名字', names_title:'俗名与地方叫法', names_sub:'每个地区都从它的歌声里听出了不同的东西，并给它起了名字。',
+      nn1:'北方叫法，模仿它的“ke-tu-pí”叫声。我们的币名就来自于此。',
+      nn2:'来自“bien te veo”（“我看得清你”），是阿根廷各地的经典叫法。',
+      nn3:'对其叫声的拟声词，常见于北部和查科地区。',
+      nn4:'俏皮的民间叫法，玩味它叫声的音节。',
+      nn5:'“基督曾在”：源自一个民间传说，据说在它的歌声中能听到这句话。',
+      nn6:'因其鲜黄的胸部（pecho amarillo）而得的昵称。',
+      nn7:'巴西葡萄牙语名称，同样是“我看得清你”的意思。',
+      nn8:'英文名，同样取自它的“kis-ka-dee”叫声。',
+      gal_eyebrow:'图库', gal_title:'真实小鸟 vs. 代币吉祥物', gal_sub:'从野外灌木林到区块链：看看真实的 Quetupí 与我们的官方绘图。',
+      tab_photo:'真实照片', tab_art:'官方绘图',
+      ph_badge:'照片占位', ph_ref_badge:'参考照片',
+      ph_ref:'参考照片：Quetupí 停在叶子 / 树枝上。',
+      ph1:'黎明时分停在树枝上', ph2:'北方灌木林，黄金时刻', ph3:'溪边捕食',
+      art_eyebrow:'官方吉祥物', art_title:'Quetupí 官方绘图',
+      art_desc:'我们的 Q 版 Quetupí 保留了真鸟的所有标志特征：白色眉纹、深色面罩、金色冠羽、鲜黄胸部和温暖的褐色翅膀。小巧圆润，随时准备开唱。',
+      chip1:'白色眉纹', chip2:'金色冠羽', chip3:'黄色胸部', chip4:'褐色翅膀',
+      leg_eyebrow:'民间传说', leg_title:'Quetupí 的都市传说', leg_sub:'代代相传的信仰与故事。点击一则传说即可阅读。',
+      folk:'民间信仰——属于传统，而非科学',
+      l1_t:'窗边的报信者', l1_s:'民间说法是：当 Quetupí 在家门口鸣叫，就有客人或消息要来了。北方人至今还会说：“快烧上马黛茶，有人要来了。”',
+      l2_t:'读雨的鸟', l2_s:'老农们发誓，天气变化之前 Quetupí 会叫得更响、更不安分。它黄昏时的叫声被视为将要下雨，或至少是风向转变的信号。',
+      l3_t:'小鸟，大胆量', l3_s:'它毫无惧色地把鹰、卡拉鹰以及比自己大许多倍的鸟从巢边赶走。在乡间，它是永不退缩的小个子的象征。',
+      l4_t:'会喊自己名字的鸟', l4_s:'它富有节奏的叫声听起来像“bien-te-veo”（“我看得清你”）或“ke-tu-pí”。有个传说甚至说它在喊“Cristo fue”（“基督曾在”），因此得名 Cristofué。每个人听到的不同，每个地区也给了它不同的名字。',
+      nft_eyebrow:'收藏卡牌', nft_title:'Quetupí NFT 系列',
+      nft_sub:'四张收藏卡牌即将到来。它们将在 pump.fun 毕业并达到社区设定的市值目标后解锁。点击卡牌可查看详情。',
+      coming_soon:'即将推出', inspect:'查看详情 →',
+      r_common:'普通', r_rare:'稀有', r_epic:'史诗', r_mythic:'神话',
+      nft1_name:'创世 Quetupí', nft1_trait:'特色：原版 Q 版造型，粉色日出',
+      nft2_name:'Quetupí Argento', nft2_trait:'特色：马黛茶、围巾与北方落日',
+      nft3_name:'Northar 霓虹', nft3_trait:'特色：霓虹蓝夜色边框',
+      nft4_name:'Quetupí 全息', nft4_trait:'特色：钻石稀有度，全息闪耀',
+      unlock_title:'卡牌如何解锁', u1:'在 pump.fun 发布', u2:'毕业', u3:'市值目标', u4:'NFT 发行 🎉',
+      m_edition:'编号', m_rarity:'稀有度', m_trait:'亮点特色', m_status:'状态', m_soon:'🔒 即将推出',
+      m_note:'在 pump.fun 毕业并达到社区市值目标后解锁。',
+      join_eyebrow:'加入鸟群', join_title:'如何购买 Quetupí', join_sub:'简单三步，不急不催。',
+      s1_t:'准备 Solana 钱包', s1_d:'安装 Phantom、Solflare 或 Backpack，并将助记词离线保存。切勿告诉任何人。',
+      s2_t:'充值一些 SOL', s2_d:'在交易所购买 SOL，并转入你的钱包地址。',
+      s3_t:'在 pump.fun 购买', s3_d:'点击下方按钮打开 pump.fun，核对合约是否与官方 CA 一致，然后用 SOL 兑换 $QUETUPI。',
+      verify:'官方 CA：',
+      f_tag:'北方的标志性鸟儿，如今在 Solana 上歌唱。',
+      f_disc_t:'免责声明。', f_disc:'Quetupí 是出于趣味与文化而创建的社区 Meme 币，不具备内在价值，不承诺任何收益，也不构成投资建议。请仅投入你能承受损失的资金。NFT 卡牌为预览图，发布前可能调整。',
+      f_rights:'来自社区，属于社区。'
+    }
+  };
+
+  var LEGENDS = [ {e:'📬', k:'l1'}, {e:'🌧️', k:'l2'}, {e:'🛡️', k:'l3'}, {e:'🎶', k:'l4'} ];
+  var LANGS = ['en','es','ru','zh'];
+  var lang = 'en';          // default language
+  var legIndex = 0;
+  var currentNft = null;
+
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function t(key){ return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+
+  /* ================= LANGUAGE ================= */
+  function applyLang(l, persist){
+    if (LANGS.indexOf(l) === -1) l = 'en';
+    lang = l;
+    document.documentElement.lang = l;
+    $$('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-html]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    $$('[data-i18n-aria]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-aria'); el.setAttribute('aria-label', t(k === 'listen' ? 'listen_aria' : k));
+    });
+    $$('.wm-t').forEach(function(el){ el.textContent = t('coming_soon'); });
+    $$('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+    document.title = 'Quetupí ($QUETUPI) — ' + t('hero_sub').split('.')[0];
+    renderLegends();
+    syncListenLabel();
+    if (currentNft) fillModal(currentNft);
+    if (persist) { try { localStorage.setItem('quetupi-lang', l); } catch (e) {} }
+  }
+  $$('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang'), true); });
+  });
+
+  /* ================= TOAST ================= */
+  var toastTimer;
+  function toast(msg){
+    var el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);
+  }
+
+  /* ================= MOBILE MENU ================= */
+  var burger = $('#burger'), mmenu = $('#mmenu');
+  burger.addEventListener('click', function(){
+    var open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open)); mmenu.hidden = !open;
+  });
+  $$('#mmenu a').forEach(function(a){ a.addEventListener('click', function(){ burger.setAttribute('aria-expanded','false'); mmenu.hidden = true; }); });
+
+  /* ================= COPY CA ================= */
+  // Works even with the placeholder: it simply copies whatever is shown in the CA box.
+  var caBtn = $('#ca-copy'), caLabel = $('#ca-copy-label'), copiedTimer;
+  function legacyCopy(text){
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  caBtn.addEventListener('click', function(){
+    var text = $('#ca-text').textContent.trim();
+    copyText(text).then(function(ok){
+      if (ok) {
+        caLabel.textContent = t('ca_copied'); toast(t('toast_copied'));
+        clearTimeout(copiedTimer);
+        copiedTimer = setTimeout(function(){ caLabel.textContent = t('ca_copy'); }, 1800);
+      } else { toast(t('toast_copy_fail')); }
+    });
+  });
+
+  /* ================= LINKS NOT SET YET ================= */
+  $$('a[href*="[INSERT_"]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); toast(t('toast_soon')); });
+  });
+
+  /* ================= BIRD CALL (audio) ================= */
+  var song = $('#song'), listenBtn = $('#listen'), birdBtn = $('#bird-btn'), waves = $('#waves');
+  function syncListenLabel(){
+    if (!song) return;
+    var playing = !song.paused && !song.ended;
+    $('#listen-label').textContent = playing ? t('listen_stop') : t('listen');
+    listenBtn.setAttribute('aria-pressed', String(playing));
+    waves.classList.toggle('on', playing); birdBtn.classList.toggle('singing', playing);
+  }
+  function toggleSong(){
+    if (!song.paused) { song.pause(); song.currentTime = 0; syncListenLabel(); return; }
+    song.muted = false; song.volume = 1;
+    var p;
+    try { if (song.readyState === 0) song.load(); p = song.play(); } catch (e) { toast(t('toast_audio_fail')); return; }
+    if (p && p.catch) p.catch(function(){ toast(t('toast_audio_fail')); syncListenLabel(); });
+    syncListenLabel();
+  }
+  song.addEventListener('error', function(){ toast(t('toast_audio_fail')); });
+  listenBtn.addEventListener('click', toggleSong);
+  birdBtn.addEventListener('click', toggleSong);
+  ['play','pause','ended'].forEach(function(ev){ song.addEventListener(ev, syncListenLabel); });
+
+  /* ================= GALLERY TABS ================= */
+  var tabs = $$('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(x){
+        var on = x === tab; x.setAttribute('aria-selected', String(on));
+        $('#' + x.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+
+  /* ================= LEGENDS ================= */
+  function renderLegends(){
+    var list = $('#leg-list'); list.innerHTML = '';
+    LEGENDS.forEach(function(L, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'leg-btn'; b.setAttribute('role','tab');
+      b.setAttribute('aria-selected', String(i === legIndex));
+      b.innerHTML = '<span class="e" aria-hidden="true">' + L.e + '</span><span></span>';
+      b.lastChild.textContent = t(L.k + '_t');
+      b.addEventListener('click', function(){ legIndex = i; renderLegends(); });
+      list.appendChild(b);
+    });
+    var cur = LEGENDS[legIndex], p = $('#leg-panel');
+    p.innerHTML = '<div class="big" aria-hidden="true"></div><h3></h3><p></p><span class="folk"></span>';
+    p.children[0].textContent = cur.e; p.children[1].textContent = t(cur.k + '_t');
+    p.children[2].textContent = t(cur.k + '_s'); p.children[3].textContent = t('folk');
+  }
+
+  /* ================= NFT MODAL ================= */
+  var modal = $('#modal'), lastFocus = null;
+  function fillModal(card){
+    var n = card.getAttribute('data-n'), rar = card.getAttribute('data-rar');
+    $('#m-img').src = $('img', card).src; $('#m-img').alt = t('nft' + n + '_name');
+    $('#m-name').textContent = t('nft' + n + '_name');
+    $('#m-ed').textContent = card.getAttribute('data-ed');
+    $('#m-rarity').textContent = t('r_' + rar);
+    var badge = $('#m-rar'); badge.textContent = t('r_' + rar); badge.className = 'rar r-' + rar;
+    $('#m-trait').textContent = t('nft' + n + '_trait').replace(/^[^:：]*[:：]\s*/, '');
+  }
+  function openModal(card){
+    currentNft = card; lastFocus = document.activeElement; fillModal(card);
+    modal.hidden = false; document.body.style.overflow = 'hidden'; $('#m-close').focus();
+  }
+  function closeModal(){
+    modal.hidden = true; currentNft = null; document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  $$('.nft').forEach(function(c){ c.addEventListener('click', function(){ openModal(c); }); });
+  $('#m-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  /* ================= REAL PHOTOS =================
+     Drop photo-1 ... photo-4 (.jpg/.jpeg/.png/.webp) into assets/img/photos/ — they replace the illustrated placeholders automatically. */
+  $$('img[data-photo]').forEach(function(img){
+    var exts = ['jpg','jpeg','png','webp'], i = 0, base = 'assets/img/photos/' + img.getAttribute('data-photo') + '.';
+    function tryNext(){
+      if (i >= exts.length) return;
+      var probe = new Image();
+      probe.onload = function(){ img.src = probe.src; img.hidden = false; img.parentNode.classList.add('has-photo'); };
+      probe.onerror = tryNext;
+      probe.src = base + exts[i++];
+    }
+    tryNext();
+  });
+
+  /* ================= INIT (runs last, after everything is defined) ================= */
+  var saved = null;
+  try { saved = localStorage.getItem('quetupi-lang'); } catch (e) {}
+  applyLang(saved && LANGS.indexOf(saved) > -1 ? saved : 'en', false);
+})();
+</script>
+</body>
+</html>
